@@ -1,0 +1,94 @@
+// Version: 1.0.0
+type BirthdayDay__506246614 = Nat;
+type BirthdayId__399402126 = Nat;
+type BirthdayMonth__228235300 = Nat;
+type Birthday__471388115 =
+  {
+    createdAt : Timestamp__301639476;
+    day : BirthdayDay__506246614;
+    id : BirthdayId__399402126;
+    inviteToken : InviteToken__269341027;
+    month : BirthdayMonth__228235300;
+    name : Text;
+    owner : Principal
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ExternalBlob__246066408 = Blob;
+type Int__270357528 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type InviteCode__761281821 =
+  {code : Text; created : Time__900049286; used : Bool};
+type InviteToken__269341027 = Text;
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type RSVP__815186634 =
+  {
+    attending : Bool;
+    inviteCode : Text;
+    name : Text;
+    timestamp : Time__900049286
+  };
+type StickerId__620793008 = Nat;
+type Sticker__915631709 =
+  {
+    birthdayId : BirthdayId__399402126;
+    id : StickerId__620793008;
+    image : ExternalBlob__246066408;
+    uploadedAt : Timestamp__301639476
+  };
+type Time__796480547 = Int__270357528;
+type Time__900049286 = Time__796480547;
+type Timestamp__301639476 = Int;
+type UserRole__1054455867 = {#admin; #guest; #user};
+type WishId__205843603 = Nat;
+type Wish__30712217 =
+  {
+    birthdayId : BirthdayId__399402126;
+    id : WishId__205843603;
+    posterName : Text;
+    text : Text;
+    timestamp : Timestamp__301639476
+  };
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable birthdays :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Birthday__471388115]];
+      var elementIndex : Nat__490723111
+    };
+  stable inviteState :
+    {
+      var inviteCodes : Map__605269027<Text, InviteCode__761281821>;
+      var rsvps : Map__605269027<Text, RSVP__815186634>
+    };
+  stable nextBirthdayId : {var value : Nat};
+  stable nextStickerId : {var value : Nat};
+  stable nextWishId : {var value : Nat};
+  stable stickers :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Sticker__915631709]];
+      var elementIndex : Nat__490723111
+    };
+  stable wishes :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Wish__30712217]];
+      var elementIndex : Nat__490723111
+    }
+};

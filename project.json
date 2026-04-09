@@ -1,0 +1,19 @@
+{
+  "overview": "A Happy Birthday app where users create birthday celebrations with a specific date, generate shareable invite links, and collect wishes from friends and family — no sign-in needed for guests. Birthday creators can also upload custom sticker images to decorate their birthday page.",
+  "features": [
+    "Create birthdays with specific dates (no ages)",
+    "Shareable invite links for each birthday",
+    "Guests can post wishes without signing in",
+    "Custom sticker image uploads for decoration",
+    "Public birthday page with wish feed and stickers"
+  ],
+  "category": "social",
+  "tags": [
+    "birthday",
+    "celebrations",
+    "wishes",
+    "stickers",
+    "invites"
+  ],
+  "last_updated": "2026-04-09T01:19:27.658Z"
+}

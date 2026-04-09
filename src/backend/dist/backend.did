@@ -1,0 +1,91 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type WishId = nat;
+type Wish = 
+ record {
+   birthdayId: BirthdayId;
+   id: WishId;
+   posterName: text;
+   "text": text;
+   timestamp: Timestamp;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UpdateBirthdayArgs = 
+ record {
+   day: BirthdayDay;
+   id: BirthdayId;
+   month: BirthdayMonth;
+   name: text;
+ };
+type Timestamp = int;
+type StickerPublic = 
+ record {
+   birthdayId: BirthdayId;
+   id: StickerId;
+   image: ExternalBlob;
+   uploadedAt: Timestamp;
+ };
+type StickerId = nat;
+type InviteToken = text;
+type ExternalBlob = blob;
+type CreateBirthdayArgs = 
+ record {
+   day: BirthdayDay;
+   month: BirthdayMonth;
+   name: text;
+ };
+type BirthdayPublic = 
+ record {
+   createdAt: Timestamp;
+   day: BirthdayDay;
+   id: BirthdayId;
+   inviteToken: InviteToken;
+   month: BirthdayMonth;
+   name: text;
+   owner: text;
+ };
+type BirthdayMonth = nat;
+type BirthdayId = nat;
+type BirthdayDay = nat;
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  createBirthday: (args: CreateBirthdayArgs) -> (BirthdayPublic);
+  deleteBirthday: (id: BirthdayId) -> ();
+  deleteSticker: (birthdayId: BirthdayId, stickerId: StickerId) -> ();
+  getBirthdayByToken: (token: InviteToken) -> (opt BirthdayPublic) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getStickersByToken: (token: InviteToken) -> (vec StickerPublic) query;
+  getWishesByToken: (token: InviteToken) -> (vec Wish) query;
+  isCallerAdmin: () -> (bool) query;
+  listMyBirthdays: () -> (vec BirthdayPublic) query;
+  postWish: (token: InviteToken, posterName: text, "text": text) -> (Wish);
+  updateBirthday: (args: UpdateBirthdayArgs) -> (BirthdayPublic);
+  uploadSticker: (birthdayId: BirthdayId, image: ExternalBlob) ->
+   (StickerPublic);
+}
